@@ -1,6 +1,6 @@
 # oxare-re
 
-Oxare on Godot 4.8: a puzzle game on foot, with the ball levels it grew out of. The original web version is [oxare](https://github.com/kennyzhang0819/oxare).
+Oxare on Godot 4.8: a puzzle game about a metal ball in the rain, on the ground among walls and decks made of platforms. The original web version is [oxare](https://github.com/kennyzhang0819/oxare).
 
 ```
 godot --path . --import   # once after cloning

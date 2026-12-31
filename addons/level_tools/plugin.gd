@@ -23,22 +23,16 @@ func _exit_tree() -> void:
 	remove_tool_menu_item(_PICTURES)
 
 
-# Goes at the end of the catalog's last world, from where it can be moved in the inspector.
+# Goes at the end of the catalog's first world, which lists whatever is in its folder.
 func _new_level() -> void:
 	var catalog: LevelCatalog = load(_CATALOG)
-	var world: LevelWorld = catalog.worlds[-1]
-	var folder := "res://levels/%s" % world.title.to_snake_case()
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
+	var world: LevelWorld = catalog.worlds[0]
 	var n := 1
-	while ResourceLoader.exists("%s/%02d_level.tscn" % [folder, n]):
-		n += 1
-	var path := "%s/%02d_level.tscn" % [folder, n]
+	for entry in world.levels:
+		n = maxi(n, entry.scene.get_file().get_slice("_", 0).to_int() + 1)
+	var path := "%s/%02d_level_%d.tscn" % [world.folder, n, n]
 	var template: PackedScene = load("res://level/new_level.tscn")
 	ResourceSaver.save(template.duplicate(), path)
-	var entry := LevelEntry.new()
-	entry.title = "Level %d" % n
-	entry.scene = path
-	world.levels.append(entry)
-	ResourceSaver.save(catalog, _CATALOG)
 	EditorInterface.get_resource_filesystem().scan()
+	world.folder = world.folder
 	EditorInterface.open_scene_from_path(path)

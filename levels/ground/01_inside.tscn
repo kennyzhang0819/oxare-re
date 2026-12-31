@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/ground.gd" id="level"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/deck.tscn" id="deck"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/ramp.tscn" id="ramp"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/bulkhead.tscn" id="wall"]
+[ext_resource type="PackedScene" path="res://pieces/platforms/doorway.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://pieces/marks/start.tscn" id="start"]
+[ext_resource type="PackedScene" path="res://pieces/marks/goal.tscn" id="goal"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/star.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://pieces/machines/shutter.tscn" id="shutter"]
+[ext_resource type="PackedScene" path="res://pieces/interactables/wire.tscn" id="wire"]
+[ext_resource type="PackedScene" path="res://pieces/obstacles/blockade.tscn" id="blockade"]
+
+[sub_resource type="Curve3D" id="c1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -8, 0, -15, 0, 0, 0, 0, 0, 0, -8, 0, -18.5, 0, 0, 0, 0, 0, 0, -4.9, 0, -18.5),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[node name="Inside" type="Node3D"]
+script = ExtResource("level")
+
+[node name="Picture" type="Camera3D" parent="."]
+transform = Transform3D(0.854262, -0.249235, 0.456199, 0, 0.877572, 0.479445, -0.519842, -0.409572, 0.749677, 15.5, 16.5, 13)
+fov = 40
+
+[node name="Start" parent="." instance=ExtResource("start")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 9)
+flush = true
+
+[node name="Goal" parent="." instance=ExtResource("goal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -19)
+
+[node name="Front" parent="." instance=ExtResource("wall")]
+size = Vector3(25, 2, 1)
+
+[node name="Entrance" parent="Front" instance=ExtResource("door")]
+opening = 4
+
+[node name="East" parent="." instance=ExtResource("wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 0, -14.5)
+size = Vector3(28, 3, 1)
+
+[node name="North" parent="." instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -29)
+size = Vector3(25, 3, 1)
+
+[node name="West" parent="." instance=ExtResource("wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, -14.5)
+size = Vector3(28, 3, 1)
+
+[node name="Divide" parent="." instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 0, -12)
+size = Vector3(15, 2, 1)
+
+[node name="Inner" parent="Divide" instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 0, 0)
+opening = 4
+
+[node name="Cabin" parent="." instance=ExtResource("wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5, 0, -6)
+size = Vector3(11, 2, 1)
+
+[node name="CabinDoor" parent="Cabin" instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 0, 0)
+
+[node name="Side" parent="." instance=ExtResource("wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, -18.5)
+size = Vector3(12, 2, 1)
+
+[node name="CourtDoor" parent="Side" instance=ExtResource("door")]
+
+[node name="CourtGate" parent="Side/CourtDoor" instance=ExtResource("shutter")]
+size = Vector2(3, 2)
+
+[node name="Ramp" parent="." instance=ExtResource("ramp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.5, 0, -8)
+size = Vector2(4, 8)
+rise = 2.0
+
+[node name="EastDeck" parent="." instance=ExtResource("deck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.5, 2, -20.25)
+size = Vector2(8, 16.5)
+
+[node name="NorthDeck" parent="." instance=ExtResource("deck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.5, 2, -26.5)
+size = Vector2(8, 4)
+
+[node name="Blockade" parent="." instance=ExtResource("blockade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.5, 2, -19)
+
+[node name="StarCabin" parent="." instance=ExtResource("star")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0, -3.5)
+
+[node name="StarDeck" parent="." instance=ExtResource("star")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.5, 2, -26)
+
+[node name="StarCourt" parent="." instance=ExtResource("star")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8, 0, -15)
+
+[node name="WireCourt" parent="." node_paths=PackedStringArray("from", "to") instance=ExtResource("wire")]
+curve = SubResource("c1")
+from = NodePath("../StarCourt")
+to = [NodePath("../Side/CourtDoor/CourtGate")]

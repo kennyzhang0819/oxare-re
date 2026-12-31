@@ -18,8 +18,9 @@ func all() -> Array[Array]:
 	for w in CATALOG.worlds:
 		for l in w.levels:
 			out.append(["level " + l.id(), opens.bind(l)])
-	for id: String in Routes.ROUTES:
-		out.append(["play " + id, plays.bind(id)])
+	var routes := Routes.all()
+	for id in routes:
+		out.append(["play " + id, plays.bind(id, routes[id])])
 	return out
 
 
@@ -60,11 +61,11 @@ func _room_opens(entry: LevelEntry, room: Room) -> void:
 	run.result("level %s" % entry.id(), ok, "starts at %s, %d way out" % [start, out.size()])
 
 
-func plays(id: String) -> void:
+func plays(id: String, stops: Array) -> void:
 	var w := World.new(run, (load("res://levels/%s.tscn" % id) as PackedScene).instantiate())
 	await w.go(60)
 	var steps := [0]
-	var wrong: String = await Routes.roll(run, w.level, w.node, Routes.ROUTES[id], func() -> void: steps[0] += 1)
+	var wrong: String = await Routes.roll(run, w.level, w.node, stops, func() -> void: steps[0] += 1)
 	var got := "%d of %d stars" % [w.level.got, w.level.stars]
 	w.free_world()
 	run.result("play %s" % id, wrong == "", "finished in %.1f s, %s" % [steps[0] * World.STEP, got] if wrong == "" else wrong)

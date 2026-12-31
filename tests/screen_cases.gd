@@ -65,11 +65,37 @@ func screens() -> void:
 	var cards := menu.get_node(^"%Levels/%Cards").get_children()
 	_check(cards.size() == Game.CATALOG.shown()[0].shown().size(), "%d cards" % cards.size())
 
-	# A room, on foot.
+	# The first level, the ball on the ground.
 	await _press(cards[0])
 	var play: Play = run.current_scene
 	await _steps(150)
 	var from := play._who.global_position
+	_check((play.get_node(^"World/Plane") as Node3D).visible, "the ground is not to be seen")
+	_check(play._who is Ball and play.level is Ground and play._camera.looks_over, "the first level is not one for the ball on the ground")
+	_check(play._hud.get_node(^"Run").visible and play._hud._title.text == play.entry.title, "it does not show the clock and its name")
+	Input.action_press(&"roll_forward")
+	await _steps(180)
+	Input.action_release(&"roll_forward")
+	_check(play._who.global_position.distance_to(from) > 2, "the ball does not roll on the ground")
+	(play.level.find_children("*", "Star", true, false)[0] as Star)._zone.body_entered.emit(play._who)
+	await _act(&"back_to_start")
+	await _steps(120)
+	_check(play._who.global_position.distance_to(from) < 0.1 and not play._hud._falls.visible, "the ball does not go back to the start, or it counts as a fall")
+	for star: Star in play.level.find_children("*", "Star", true, false):
+		star.collect()
+	await _steps(4)
+	var goal: Goal = play.level.find_children("*", "Goal", true, false)[0]
+	(play._who as Ball).place(Transform3D(Basis.IDENTITY, goal.global_position + Vector3.UP))
+	await _steps(20)
+	_check(play._finish.visible and not play._finish.get_node(^"%Falls").visible, "the goal does not finish it, or it tells of falls")
+	_check(is_finite(Settings.best_time(play.entry.id())), "its time is not remembered")
+
+	# A room, on foot.
+	Game.play("res://levels/dusk/01_arrival.tscn")
+	await _settled()
+	play = run.current_scene
+	await _steps(150)
+	from = play._who.global_position
 	_check(not play._hud.get_node(^"Run").visible and play._hud._title.text == play.entry.title, "a room shows the clock, or not its name")
 	Input.action_press(&"move_forward")
 	await _steps(60)
@@ -105,7 +131,7 @@ func screens() -> void:
 	_check(Settings.best_time(play.entry.id()) == play.time, "the time is not remembered")
 	await _press(play._finish.get_node(^"%Next"))
 	play = run.current_scene
-	_check(play.entry == Game.CATALOG.shown()[0].shown()[1], "next is not the next level")
+	_check(play.entry.id() == "dusk/02_weight", "next is not the next level")
 
 	# And a level for the ball.
 	Game.play("res://levels/first_light/01_spark.tscn")
@@ -139,4 +165,4 @@ func screens() -> void:
 	Settings.path = usual
 	Settings._file = kept
 	DirAccess.remove_absolute(_FILE)
-	run.result("screens", _wrong.is_empty(), ", ".join(_wrong) if _wrong else "title, levels, a room on foot, pause, finish, next, the ball, leave")
+	run.result("screens", _wrong.is_empty(), ", ".join(_wrong) if _wrong else "title, levels, the ball on the ground, a room on foot, pause, finish, next, the ball, leave")

@@ -45,6 +45,20 @@ const ROUTES := {
 }
 
 
+# The folder each level on the ground has a file of its own in, named like its scene, with its STOPS.
+const _GROUND := "res://tests/ground"
+
+
+# Every route there is, by the id of its level.
+static func all() -> Dictionary[String, Array]:
+	var out: Dictionary[String, Array] = {}
+	out.assign(ROUTES)
+	for file in ResourceLoader.list_directory(_GROUND):
+		if file.get_extension() == "gd":
+			out["ground/" + file.get_basename()] = (load(_GROUND.path_join(file)) as GDScript).get_script_constant_map().STOPS
+	return out
+
+
 # Rolls `ball` along the stops, one physics step at a time. The names of the stops it did not reach come back, none if all
 # went well. `step` is called after every step.
 static func roll(tree: SceneTree, level: Level, ball: Ball, stops: Array, step := Callable()) -> String:

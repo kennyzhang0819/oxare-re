@@ -2,8 +2,8 @@
 
 A look is one file, a resource of the type `Style` (`styles/style.gd`) with every colour, light and weather setting in it, each with a tooltip in the inspector. Turning one while a level is open in the editor shows at once. `Level.look()` says which one a level is seen in.
 
-- **Dusk** (`styles/dusk.tres`) is the game's: rooms on an endless plane of still water that mirrors a light blue sky going pink, pale stone, and far off in the haze arches, columns and one great ring (`world/far.gd`). Clouds heap up along the horizon (*Banks*), low cloud lies on the water (*Mist*), thin round the feet and closing up far off, and specks of light drift in the air (*Motes*). Calm, a little sad.
-- **Rain** (`styles/rain.tres`) is what the ball's levels hang in: grey, rain over plain metal.
+- **Rain** is the game's: grey, rain over plain dark metal, white light. `styles/ground.tres` is what the levels on the ground are in, with an endless plane of wide wet tiles, a little lighter than the decks, and puddles on it (*Plane*). `styles/rain.tres` is the same air over a grey sea, for the levels that hang in the sky.
+- **Dusk** (`styles/dusk.tres`) is for the rooms on foot: an endless plane of still water that mirrors a light blue sky going pink, pale stone, and far off in the haze arches, columns and one great ring (`world/far.gd`). Clouds heap up along the horizon (*Banks*), low cloud lies on the water (*Mist*), thin round the feet and closing up far off, and specks of light drift in the air (*Motes*). Calm, a little sad.
 
 ## The hero
 
@@ -17,7 +17,7 @@ In a room everything is stone, water and sky but for this: what belongs to one c
 
 The one rule a player has to learn, so every piece keeps to it:
 
-This holds for the pieces of both looks, rooms and the ball's levels.
+This holds for the pieces of both looks. In the rain light is white only: leave *Hue* alone there.
 
 - **Obstacles** are dark metal and have no light anywhere. They stand, sweep, rise or swing in the way: barrier, blockade, posts, pillar, column, block, sweeper (`spinner`), press (`piston`), pendulum, turnstile, capsule (`bean`), the weight on a chain (`gate`), and the `fence`. A check fails one that has anything but dark metal on it.
 - **Interactables** are white metal with light in them. The ball collects them, presses them, pushes them, or is thrown by them: star, plate, cell, winch, speed pad (`booster`), ramp (`kicker`), jump pad, bumper, magnet.
@@ -39,6 +39,8 @@ All of them are built from one stock, so that they look like one set: thin bars 
 
 A platform is two thin plates, one over the other, with a black core set back between them.
 
+**Walls** (`platforms/bulkhead`) are built up of the same, one platform high at a time, and are told apart by three things: iron fins stand across the black core, all along; the top is a plain narrow cap, where a floor has tiles; and they stand upright, with more dark to them than light, as what is in the way does. An obstacle stands free in a room and is open, all bars; a wall is closed and has the pale edges of a platform. A **doorway** has a post of dark stacked plates on either side, higher than the wall, so that ways through show from far off and over other walls. A raised **deck** is platforms stacked up, with their rounded corners and no fins: it can be gone up on.
+
 The ball is polished metal, the brightest thing in view, with a black band and a line of light round it so its roll can be read. A check measures that it stands out from the deck.
 
 ## Drawing a piece
@@ -49,4 +51,4 @@ The ball is polished metal, the brightest thing in view, with a black band and a
 
 ## How it works
 
-`Style.paint()` sets one palette for every shader at once (`style_*` under `[shader_globals]` in `project.godot`, declared in `art/shaders/style.gdshaderinc`), so no material holds a colour of its own. `Surroundings.wear()` (`world/world.gd`) does the sky, sea, light, low cloud and rain. The low cloud (`world/mist.gdshader`) is one sheet over the whole view that marches each pixel's ray through the layer; *Mist* on a style says how much, and it only shows with a *Plane*. Godot does not convert global shader colours to linear light, so `paint()` does.
+`Style.paint()` sets one palette for every shader at once (`style_*` under `[shader_globals]` in `project.godot`, declared in `art/shaders/style.gdshaderinc`), so no material holds a colour of its own. `Surroundings.wear()` (`world/world.gd`) does the sky, sea, light, low cloud and rain. The low cloud (`world/mist.gdshader`) is one sheet over the whole view that marches each pixel's ray through the layer; *Mist* on a style says how much, and it only shows with a *Plane*. The plane (`world/ground.gdshader`) is water where it is dry weather and wet tiles where it rains; it shares its puddles and the rings of drops with the decks (`art/shaders/wet.gdshaderinc`). Godot does not convert global shader colours to linear light, so `paint()` does.

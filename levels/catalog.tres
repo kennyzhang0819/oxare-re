@@ -204,9 +204,15 @@ scene = "res://levels/dusk/05_through.tscn"
 [sub_resource type="Resource" id="Dusk"]
 script = ExtResource("2_3v4in")
 title = "Dusk"
-tag = ""
+hidden = true
+tag = "D"
 levels = Array[ExtResource("3_sd0ii")]([SubResource("Dusk_1"), SubResource("Dusk_2"), SubResource("Dusk_3"), SubResource("Dusk_4"), SubResource("Dusk_5")])
+
+[sub_resource type="Resource" id="Ground"]
+script = ExtResource("2_3v4in")
+title = "Ground"
+folder = "res://levels/ground"
 
 [resource]
 script = ExtResource("1_gufqt")
-worlds = Array[ExtResource("2_3v4in")]([SubResource("Dusk"), SubResource("First"), SubResource("Resource_vcokp"), SubResource("Resource_3qhon"), SubResource("Resource_rnsaj")])
+worlds = Array[ExtResource("2_3v4in")]([SubResource("Ground"), SubResource("First"), SubResource("Dusk"), SubResource("Resource_vcokp"), SubResource("Resource_3qhon"), SubResource("Resource_rnsaj")])
