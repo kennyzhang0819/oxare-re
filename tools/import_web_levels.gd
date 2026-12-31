@@ -1,6 +1,6 @@
 extends SceneTree
 # Brings levels made in the web version over as scenes. From the repo root, all of them or only the named ones:
-#   godot --headless --path godot --script res://tools/import_web_levels.gd -- 01 n01
+#   godot --headless --path . --script res://tools/import_web_levels.gd -- 01 n01
 # It overwrites their scenes in levels/, changes made in Godot included, and adds new ones to levels/catalog.tres.
 
 const FROM := "res://../oxare/src/levels"
