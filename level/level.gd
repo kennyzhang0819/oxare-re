@@ -15,6 +15,9 @@ const _FALL := 7.0
 var stars := 0
 var got := 0
 
+# The body of every platform that keeps still.
+var _floor: StaticBody3D
+
 @onready var _start: Start = _find("Start")
 
 
@@ -82,12 +85,17 @@ func _weld() -> void:
 	for p: Platform in find_children("*", "Platform", true, false):
 		if p.is_welded():
 			welded.add(p, global_transform.affine_inverse() * p.global_transform)
-	var body := StaticBody3D.new()
-	body.name = "Floor"
-	body.collision_layer = Layers.FLOOR
-	body.collision_mask = 0
-	Made.child(self, body)
-	welded.weld().shape_into(body)
+	_floor = StaticBody3D.new()
+	_floor.name = "Floor"
+	_floor.collision_layer = Layers.FLOOR
+	_floor.collision_mask = 0
+	Made.child(self, _floor)
+	welded.weld().shape_into(_floor)
+
+
+# What starting over puts back besides who is played.
+func put_back() -> void:
+	pass
 
 
 # Whatever falls through the bottom is told so.

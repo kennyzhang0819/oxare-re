@@ -51,8 +51,8 @@ func _ready() -> void:
 	set_process(not Engine.is_editor_hint())
 	_zone.body_entered.connect(func(body: Node3D) -> void:
 		collect()
-		# Not where something will have carried it off. On foot there is no falling, and a mark can be somewhere shut.
-		if body is Ball and not Mover.carries(self):
+		# Not where something will have carried it off. On the ground there is no falling, and a star can be somewhere shut.
+		if body is Ball and not Mover.carries(self) and not Ground.holds(self):
 			body.come_back_to(global_position + Vector3.UP * (Ball.RADIUS + 0.3)))
 
 

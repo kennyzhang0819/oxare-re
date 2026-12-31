@@ -45,3 +45,4 @@ plane_mirror = 0.62
 rain = 0.0
 wetness = 0.0
 sun_glint = 0.12
+plane_far = true

@@ -7,8 +7,9 @@ extends RigidBody3D
 
 const FEEL: Feel = preload("res://ball/feel.tres")
 
-# Where it was on the first step, which is after a Mover it starts on has taken its own place.
+# Where it goes back to, and where it was on the first step, which is after a Mover it starts on has taken its own place.
 var _home: Variant
+var _began: Variant
 var _going_home := false
 
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if _home == null:
 		_home = state.transform
+		_began = _home
 	if _going_home:
 		_going_home = false
 		state.transform = _home
@@ -34,6 +36,13 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 # The level calls it when it falls out of the bottom.
 func fell_out() -> void:
 	_going_home = true
+
+
+# Back to where it was to begin with, wherever it has come to rest since.
+func start_over() -> void:
+	if _began != null:
+		_home = _began
+		_going_home = true
 
 
 @abstract func _build() -> void

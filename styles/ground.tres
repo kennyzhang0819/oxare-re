@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Style" format=3]
+
+[ext_resource type="Script" path="res://styles/style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+plane = true
+plane_color = Color(0.53, 0.54, 0.6, 1)
+plane_line = Color(0.31, 0.315, 0.36, 1)
+plane_mirror = 0.15
+plane_tile = 4.0

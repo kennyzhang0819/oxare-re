@@ -623,6 +623,7 @@ jump={
 3d_physics/layer_5="bridge"
 3d_physics/layer_6="slider"
 3d_physics/layer_7="chain"
+3d_physics/layer_8="sight"
 
 [physics]
 

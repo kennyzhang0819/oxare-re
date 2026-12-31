@@ -23,6 +23,7 @@ var _done := false
 
 
 func _ready() -> void:
+	($World as Surroundings).style = level.look()
 	add_child(level)
 	move_child(level, 0)
 	var from := level.start_place()
@@ -35,7 +36,12 @@ func _ready() -> void:
 	_who.fell.connect(func() -> void: falls += 1)
 	if level is Room:
 		_hud.go_on_foot()
-	_pause.list_keys(_player.keys())
+	var keys := _player.keys()
+	if level is Ground:
+		keys["R"] = "back to the start"
+	if _camera is ChaseCamera:
+		_camera.looks_over = level is Ground
+	_pause.list_keys(keys)
 	_player.called_away.connect(_set_paused.bind(true))
 	_hud.menu_pressed.connect(_set_paused.bind(true))
 	_pause.resumed.connect(_set_paused.bind(false))
@@ -54,7 +60,7 @@ func _physics_process(delta: float) -> void:
 
 func _process(_delta: float) -> void:
 	if level is not Room:
-		_hud.show_run(time, falls)
+		_hud.show_run(time, 0 if level is Ground else falls)
 
 
 func _on_stars_changed() -> void:
@@ -80,7 +86,7 @@ func _on_finished() -> void:
 	_player.queue_free()
 	_who.float_up()
 	var best := entry != null and Settings.offer_time(entry.id(), time)
-	_finish.open(time, best, -1 if level is Room else falls, Game.CATALOG.after(entry) if entry else null)
+	_finish.open(time, best, -1 if level is Ground else falls, Game.CATALOG.after(entry) if entry else null)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -89,6 +95,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"pause"):
 		_set_paused(true)
 	elif event.is_action_pressed(&"back_to_start"):
+		level.put_back()
 		_who.fell_out()
 	elif OS.is_debug_build() and event.is_action_pressed(&"tune"):
 		_tuning.visible = not _tuning.visible

@@ -9,3 +9,5 @@ const BRIDGE := 16
 const SLIDER := 32
 const CHAIN := 64
 const ALL := 127
+# Besides one of those: what would hide the ball from the ChaseCamera. Nothing collides with it.
+const SIGHT := 128

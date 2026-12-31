@@ -5,28 +5,12 @@ shader_type spatial;
 // UV is in units. In the rain it darkens, puddles gather, and drops ring in them.
 #include "bands.gdshaderinc"
 #include "style.gdshaderinc"
+#include "wet.gdshaderinc"
 
 // Whose deck it is: a platform's, or in one of the metals a block's or a board's.
 uniform float tone : hint_range(-1.0, 3.0) = -1.0;
 
 const float SHADES = 5.0;
-
-// The lean of the water's surface where rings spread from drops, one to a cell at a time.
-vec2 rings(vec2 p, float time) {
-	vec2 lean = vec2(0.0);
-	for (int k = 0; k < 2; k++) {
-		vec2 q = p * (1.3 + 0.9 * float(k)) + 17.3 * float(k);
-		vec2 cell = floor(q);
-		float due = time * 1.1 + hash(cell + 5.0) * 7.0;
-		float age = fract(due);
-		vec2 at = cell + 0.3 + 0.4 * vec2(hash(cell + floor(due)), hash(cell.yx + floor(due) + 3.0));
-		vec2 off = q - at;
-		float r = length(off);
-		float wave = sin((r - age * 0.42) * 48.0) * exp(-abs(r - age * 0.42) * 22.0) * (1.0 - age);
-		lean += off / max(r, 1e-3) * wave;
-	}
-	return lean;
-}
 
 void fragment() {
 	vec2 p = UV / style_tile.x;
@@ -57,8 +41,7 @@ void fragment() {
 		vec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
 		float level = smoothstep(0.85, 0.98, up.y) * style_wet;
-		float pool = noise(world.xz * 0.33) * 0.65 + noise(world.xz * 1.1 + 9.0) * 0.35;
-		float puddle = smoothstep(0.5, 0.62, pool + seam * 0.1) * level;
+		float puddle = puddle_at(world.xz, seam) * level;
 		color *= mix(mix(1.0, 0.72, style_wet), 0.5, puddle);
 		rough = mix(rough * mix(1.0, 0.5, style_wet), 0.09, puddle);
 		float close = 1.0 - smoothstep(10.0, 40.0, length(VERTEX));

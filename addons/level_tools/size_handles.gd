@@ -45,6 +45,8 @@ static func _sides(node: Node3D) -> Array[Dictionary]:
 		var way := Vector3.BACK if node is Roller else Vector3.RIGHT
 		if node is Roller or node is Spinner:
 			out.append({"of": &"length", "part": -1, "way": way, "at": way * node.length / 2, "paired": false, "half": true})
+	if node is Doorway:
+		out.append({"of": &"opening", "part": -1, "way": Vector3.RIGHT, "at": Vector3(node.opening / 2, 1, 0), "paired": false, "half": true})
 	if node is Pendulum:
 		out.append({"of": &"width", "part": -1, "way": Vector3.RIGHT, "at": Vector3(node.width / 2, 0, 0), "paired": false, "half": true})
 	return out

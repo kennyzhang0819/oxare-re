@@ -58,6 +58,7 @@ func _process(_delta: float) -> void:
 	if camera == null:
 		return
 	var eye := camera.get_camera_transform()
+	# The plane is drawn a hair under where it is, for what lies level with it to show.
 	for wide: Node3D in [_sea, _plane]:
 		wide.global_position = Vector3(eye.origin.x, wide.global_position.y, eye.origin.z)
 	var ahead := -eye.basis.z * 6
@@ -104,6 +105,8 @@ func wear() -> void:
 	plane.set_shader_parameter(&"color", s.plane_color)
 	plane.set_shader_parameter(&"line", s.plane_line)
 	plane.set_shader_parameter(&"mirror", s.plane_mirror)
+	plane.set_shader_parameter(&"tile", s.plane_tile)
+	($Plane/Far as Node3D).visible = s.plane_far
 	sea.set_shader_parameter(&"deep", s.sea_deep)
 	sea.set_shader_parameter(&"shallow", s.sea_shallow)
 	sea.set_shader_parameter(&"roughness", s.sea_roughness)

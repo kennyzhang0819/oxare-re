@@ -38,7 +38,7 @@ func _build() -> void:
 	if not is_welded():
 		body = Made.child(self, AnimatableBody3D.new())
 		body.sync_to_physics = false
-		body.collision_layer = Layers.SOLID
+		body.collision_layer = Layers.SOLID | Layers.SIGHT
 		body.collision_mask = 0
 		_solidify(made)
 

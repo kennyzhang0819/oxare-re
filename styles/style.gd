@@ -114,6 +114,10 @@ extends Resource
 @export var plane_line := Color(0.8, 0.85, 0.98)
 ## How much of a mirror it is.
 @export_range(0, 1, 0.01) var plane_mirror := 0.45
+## How wide its tiles are.
+@export_range(0.5, 16, 0.5, "suffix:u") var plane_tile := 2.0
+## Arches, columns and a great ring standing far off on it.
+@export var plane_far := false
 
 @export_group("Rain")
 @export_range(0, 1, 0.05) var rain := 1.0

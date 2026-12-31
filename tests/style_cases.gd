@@ -22,7 +22,8 @@ func stands_out() -> void:
 	worn.free()
 	var ball := _far(look.ball, look.deck)
 	var band := _far(look.ball, look.ball_groove)
-	run.result("ball stands out", ball >= 0.2 and band >= 0.4, "ball %.2f from the deck, its band %.2f from it" % [ball, band])
+	var ground := _far(look.ball, (load("res://styles/ground.tres") as Style).plane_color)
+	run.result("ball stands out", ball >= 0.2 and band >= 0.4 and ground >= 0.2, "ball %.2f from the deck and %.2f from the ground, its band %.2f from it" % [ball, ground, band])
 
 
 # An obstacle is dark metal and nothing else; what the ball can use has light in it.
