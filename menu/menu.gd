@@ -1,15 +1,15 @@
 class_name Menu
 extends Node3D
 # The title screen, the options and the level select. Behind them is the level the player is up to, standing in its weather,
-# or for a room the hero alone on the plane, looking out at the great ring.
+# or for a room the hero alone on the plane, before the great ring.
 
 # Which page is open first; set before this enters the tree.
 var first_page := &"Home"
 
 # Where the hero stands and which way it looks, and where it is seen from.
 const _STANDS := Vector3(1.05, 0, -1.2)
-const _LOOKS := 0.12
-const _WATCHED := Vector3(-0.5, 0.95, 3.4)
+const _LOOKS := 2.55
+const _WATCHED := Vector3(-0.2, 0.75, 2.2)
 
 var _time := 0.0
 var _eye: Transform3D

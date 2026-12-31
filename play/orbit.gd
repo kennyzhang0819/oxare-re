@@ -3,7 +3,7 @@ extends Node3D
 # The player's eye on foot. It circles the hero at a distance and comes nearer when a wall is between them.
 
 # What it looks at is this high over the hero's feet.
-const _UP := 1.2
+const _UP := 0.9
 # How far it can look up and down.
 const _MOST := Vector2(-0.12, 1.3)
 # How fast it keeps up, over the ground and in height, so a jump does not shake it; and after the hero has gone far at once.

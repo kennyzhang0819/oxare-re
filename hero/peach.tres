@@ -4,6 +4,6 @@
 
 [resource]
 shader = ExtResource("1")
-shader_parameter/color = Color(0.055, 0.055, 0.12, 1)
-shader_parameter/rim = 0.9
-shader_parameter/hangs = 0.0
+shader_parameter/color = Color(1, 0.79, 0.68, 1)
+shader_parameter/below = Color(1, 0.55, 0.56, 1)
+shader_parameter/rim = 0.25
